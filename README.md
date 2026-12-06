@@ -37,6 +37,17 @@ Output is written into `local-recon/` (gitignored) with serial numbers stripped 
 |---|---|
 | [`docs/RESEARCH.md`](docs/RESEARCH.md) | Prior art on sibling RK3566 Meebook devices, firmware quirks, and REA tooling notes |
 | [`scripts/recon.sh`](scripts/recon.sh) | Read-only ADB device reconnaissance script (writes to gitignored `local-recon/`) |
+| [`.agents/`](.agents/README.md) | Workspace ponytail 3-agent team (`m6-planner`, `m6-operator`, `m6-reviewer`), coordinator skill (`m6-team`), and hardware-safety `PreToolUse` hook |
+| [`change-records/`](change-records/TEMPLATE.md) | Sanitized change-record log and template for every M6 step |
+
+## Agent Team (Ponytail Workflow)
+
+Opening this repo in Antigravity (`agy`) automatically loads the workspace agent team in [`.agents/`](.agents/README.md):
+- **`m6-planner`** (read-only) plans the smallest reversible step into `change-records/YYYYMMDD-<slug>.md` with preflight checks, rollback, and `OWNER ONLY` gates.
+- **`m6-operator`** carries out one `PLAN: READY` record under `.agents/hooks.json` (`guard-hook.py` blocks destructive `fastboot`/`rkdeveloptool`/`dd` flashes, `sudo`, `rm -rf`, and secret access).
+- **`m6-reviewer`** (read-only) audits plan match, device safety, rollback, and public-repo privacy/IP hygiene.
+
+Agent workflow conventions are styled after **ponytail** (MIT License, DietrichGebert).
 
 ## Prior Art & Tooling
 
