@@ -1,0 +1,23 @@
+# Never commit local device dumps, proprietary firmware, keys, or personal recon
+local-recon/
+backups/
+firmware/
+work/
+*.img
+*.bin
+*.zip
+*.apk
+*.apks
+*.tar
+*.tar.gz
+*.raw
+*.dump
+*.jks
+*.keystore
+*.pem
+*.key
+.env
+.env.*
+*.bak-*
+.DS_Store
+*~
